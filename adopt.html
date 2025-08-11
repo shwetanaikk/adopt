@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pet Adoption</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .pet { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+    img { width: 150px; height: 150px; object-fit: cover; }
+    button { margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const pets = [
+  {name:'Milo', type:'Dog', age:2, breed:'Beagle', fact:'Beagles have a great sense of smell.', img:'https://www.trupanion.com/images/trupanionwebsitelibraries/bg/happy-maltese.jpg?sfvrsn=8b815bf_5'},
+  {name:'Luna', type:'Cat', age:1, breed:'Siamese', fact:'Siamese cats are vocal.', img:'https://www.purina.in/sites/default/files/2023-05/feast.png'}
+];
+
+let selectedPet = null;
+
+function showHome(){
+  const html = pets.map((p,i)=>`
+    <div class="pet">
+      <img src="${p.img}"><br>
+      <b>${p.name}</b> (${p.type})<br>
+      <button onclick="showDetails(${i})">View Details</button>
+    </div>`).join('');
+  document.getElementById('app').innerHTML = <h2>Pets</h2>${html};
+}
+
+function showDetails(i){
+  selectedPet = pets[i];
+  document.getElementById('app').innerHTML = `
+    <h2>${selectedPet.name}</h2>
+    <img src="${selectedPet.img}"><br>
+    Age: ${selectedPet.age}<br>
+    Breed: ${selectedPet.breed}<br>
+    Fun fact: ${selectedPet.fact}<br><br>
+    <button onclick="showForm()">Adopt Me</button>
+    <button onclick="showHome()">Back</button>
+  `;
+}
+
+function showForm(){
+  document.getElementById('app').innerHTML = `
+    <h2>Adopt ${selectedPet.name}</h2>
+    Name: <input id="name"><br>
+    Email: <input id="email"><br>
+    Reason: <input id="reason"><br><br>
+    <button onclick="submitForm()">Submit</button>
+  `;
+}
+
+function submitForm(){
+  const factList = [
+    "Dogs can learn over 100 words!",
+    "Cats sleep 12–16 hours per day."
+  ];
+  const randomFact = factList[Math.floor(Math.random()*factList.length)];
+  const reqNum = Math.floor(Math.random()*100000);
+  const name = document.getElementById('name').value;
+  document.getElementById('app').innerHTML = `
+    <h2>Confirmation</h2>
+    Pet: ${selectedPet.name}<br>
+    Applicant: ${name}<br>
+    Request #: ${reqNum}<br>
+    Random fact: ${randomFact}<br><br>
+    <button onclick="showHome()">Home</button>
+  `;
+}
+
+showHome();
+</script>
+
+</body>
+</html>
